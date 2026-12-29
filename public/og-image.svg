@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090B10" />
+      <stop offset="60%" stop-color="#10131C" />
+      <stop offset="100%" stop-color="#141824" />
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#7AA2F7" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+  <text x="90" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#7DCFFF" letter-spacing="4">HELLO, WORLD</text>
+  <text x="90" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="82" font-weight="700" fill="#F1F3F8" letter-spacing="-2">Chirag Reshi</text>
+  <text x="90" y="380" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="500" fill="#A0A8BB">Software Test Engineer &amp; SDET</text>
+  <text x="90" y="455" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#7AA2F7">Selenium · Appium · BDD · Java · Spring Boot</text>
+  <text x="90" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#9ECE6A">✓ Code → Test → Validate → Release</text>
+</svg>
