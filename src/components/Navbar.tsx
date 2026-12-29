@@ -7,8 +7,8 @@ interface NavbarProps {
   motionEnabled: boolean;
   onToggleMotion: () => void;
   onOpenPalette: () => void;
-  musicPlaying: boolean;
-  onToggleMusic: () => void;
+  musicPlayerOpen: boolean;
+  onToggleMusicPlayer: () => void;
 }
 
 const sectionIds = profile.navItems.map((item) => item.id);
@@ -17,8 +17,8 @@ export function Navbar({
   motionEnabled,
   onToggleMotion,
   onOpenPalette,
-  musicPlaying,
-  onToggleMusic,
+  musicPlayerOpen,
+  onToggleMusicPlayer,
 }: NavbarProps) {
   const activeSection = useActiveSection(sectionIds);
   const [scrolled, setScrolled] = useState(false);
@@ -98,21 +98,19 @@ export function Navbar({
             <span>K</span>
           </button>
 
-          {profile.hasAudio && (
-            <button
-              type="button"
-              onClick={onToggleMusic}
-              aria-label={musicPlaying ? 'Pause background music' : 'Play background music'}
-              aria-pressed={musicPlaying}
-              className={`rounded-lg border p-2 transition ${
-                musicPlaying
-                  ? 'border-[#9ECE6A]/50 bg-[#9ECE6A]/10 text-[#9ECE6A]'
-                  : 'border-white/[0.08] bg-[#141824] text-[#A0A8BB] hover:text-[#F1F3F8]'
-              }`}
-            >
-              <Music2 className="h-4 w-4" aria-hidden="true" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onToggleMusicPlayer}
+            aria-label="Toggle featured song player"
+            aria-pressed={musicPlayerOpen}
+            className={`rounded-lg border p-2 transition ${
+              musicPlayerOpen
+                ? 'border-[#9ECE6A]/50 bg-[#9ECE6A]/10 text-[#9ECE6A]'
+                : 'border-white/[0.08] bg-[#141824] text-[#A0A8BB] hover:text-[#F1F3F8]'
+            }`}
+          >
+            <Music2 className="h-4 w-4" aria-hidden="true" />
+          </button>
 
           <button
             type="button"

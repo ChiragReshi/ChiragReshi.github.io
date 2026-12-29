@@ -51,6 +51,27 @@ describe('Chirag Reshi Portfolio', () => {
     );
   });
 
+  it('opens the official Apple Music player for the featured song', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const songPlayer = screen.getByRole('region', { name: 'Featured song player' });
+    await user.click(
+      within(songPlayer).getByRole('button', { name: 'Open Down by Marian Hill player' }),
+    );
+
+    expect(
+      screen.getByTitle('Down by Marian Hill on Apple Music'),
+    ).toHaveAttribute(
+      'src',
+      'https://embed.music.apple.com/in/album/down/1440845571?i=1440845713',
+    );
+    expect(screen.getByRole('link', { name: 'Open in Apple Music' })).toHaveAttribute(
+      'href',
+      'https://music.apple.com/in/album/down/1440845571?i=1440845713',
+    );
+  });
+
   it('gives different feedback for left and right clicks on background characters', async () => {
     render(<App />);
     const ninja = screen.getByRole('button', {

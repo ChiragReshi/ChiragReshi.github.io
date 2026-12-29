@@ -22,7 +22,7 @@ export default function App() {
   const prefersReduced = usePrefersReducedMotion();
   const [motionEnabled, setMotionEnabled] = useState(!prefersReduced);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicPlayerOpen, setMusicPlayerOpen] = useState(false);
 
   useEffect(() => {
     setMotionEnabled(!prefersReduced);
@@ -91,8 +91,8 @@ export default function App() {
           motionEnabled={motionEnabled}
           onToggleMotion={() => setMotionEnabled((prev) => !prev)}
           onOpenPalette={() => setPaletteOpen(true)}
-          musicPlaying={musicPlaying}
-          onToggleMusic={() => setMusicPlaying((prev) => !prev)}
+          musicPlayerOpen={musicPlayerOpen}
+          onToggleMusicPlayer={() => setMusicPlayerOpen((prev) => !prev)}
         />
 
         <main id="main-content" className="relative z-10">
@@ -123,8 +123,8 @@ export default function App() {
         <Footer />
 
         <MusicPlayer
-          playing={musicPlaying}
-          onTogglePlaying={() => setMusicPlaying((prev) => !prev)}
+          open={musicPlayerOpen}
+          onToggle={() => setMusicPlayerOpen((prev) => !prev)}
         />
 
         <CommandPalette
@@ -132,8 +132,8 @@ export default function App() {
           onClose={() => setPaletteOpen(false)}
           motionEnabled={motionEnabled}
           onToggleMotion={() => setMotionEnabled((prev) => !prev)}
-          musicPlaying={musicPlaying}
-          onToggleMusic={() => setMusicPlaying((prev) => !prev)}
+          musicPlayerOpen={musicPlayerOpen}
+          onToggleMusicPlayer={() => setMusicPlayerOpen((prev) => !prev)}
         />
       </div>
     </MotionConfig>

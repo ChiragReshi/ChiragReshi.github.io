@@ -10,7 +10,7 @@ A production-ready, dark-minimalist developer portfolio built with **React**, **
 - **GitHub Public API Integration:** Graceful loading, rate-limit handling, and offline fallback.
 - **Command Palette (`Ctrl+K` / `Cmd+K`):** Keyboard-navigable quick jumps, links, and motion/music toggles.
 - **Simulated Developer Console:** Predefined safe commands (`help`, `about`, `skills`, `projects`, `experience`, `contact`) inside the About section.
-- **Optional Background Music Player:** Disabled cleanly until you supply a licensed instrumental track.
+- **Featured Song Player:** Official Apple Music embed for “Down” by Marian Hill.
 - **Accessibility & Reduced Motion:** Semantic HTML, skip-to-content link, keyboard navigation, and `MotionConfig reducedMotion="user"`.
 
 ## Local Setup
@@ -41,20 +41,16 @@ All portfolio content lives in centralized data files:
 1. Copy your PDF to `public/resume.pdf`.
 2. In `src/data/profile.ts`, set `hasResume: true`.
 
-### Adding Licensed Background Audio
-1. Copy an original or licensed instrumental track to `public/audio/ambient.mp3`.
-2. Document its license in `public/audio/README.md`.
-3. In `src/data/profile.ts`, set `hasAudio: true`.
+### Featured Song
+The song player uses an official Apple Music embed configured in `src/data/profile.ts`. Playback is controlled by Apple Music; the portfolio does not host or redistribute the audio.
 
 ## Deploying to GitHub Pages
-1. Create a GitHub repository named `chirag-reshi-portfolio` (or `ChiragReshi.github.io` for a root user site).
-2. Push this project to the `main` branch.
-3. Open **Settings → Pages** in the repository.
-4. Under **Build and deployment → Source**, choose **GitHub Actions**.
-5. Wait for the **Deploy Portfolio to GitHub Pages** workflow in the **Actions** tab to finish.
-6. Visit:
-   - Project site: `https://chiragreshi.github.io/chirag-reshi-portfolio/`
-   - User site (`ChiragReshi.github.io`): set `VITE_BASE_PATH: /` in `.github/workflows/deploy.yml` and visit `https://chiragreshi.github.io/`.
+1. Push this project to the `main` branch of `ChiragReshi.github.io`.
+2. The **Deploy Portfolio to GitHub Pages** workflow builds the site for the root URL and enables the GitHub Actions Pages source.
+3. Wait for the workflow in the **Actions** tab to finish.
+4. Visit `https://chiragreshi.github.io/`.
+
+For a project repository instead, set `VITE_BASE_PATH` in `.github/workflows/deploy.yml` to `/<repository-name>/`.
 
 ## Verification Note
 When Node.js is installed, run `npm install`, `npm run lint`, `npm run test`, and `npm run build` to generate `package-lock.json` and confirm the production bundle before pushing.

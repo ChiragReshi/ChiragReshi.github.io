@@ -18,11 +18,13 @@ export const profile = {
   // Place your actual resume at public/resume.pdf and flip this to true
   hasResume: false,
   resumePath: `${import.meta.env.BASE_URL}resume.pdf`,
-  // Place a licensed instrumental track at public/audio/ambient.mp3 and flip this to true
-  hasAudio: false,
-  audioPath: `${import.meta.env.BASE_URL}audio/ambient.mp3`,
-  audioTitle: 'Late-Night Test Suite',
-  audioSubtitle: 'Minimal Electronic · Instrumental',
+  featuredSong: {
+    title: 'Down',
+    artist: 'Marian Hill',
+    provider: 'Apple Music',
+    url: 'https://music.apple.com/in/album/down/1440845571?i=1440845713',
+    embedUrl: 'https://embed.music.apple.com/in/album/down/1440845571?i=1440845713',
+  },
   summary: [
     'I am a Software Test Engineer at Stryker with a development background in Java microservices. I build and enhance automation frameworks for web and mobile applications using Selenium, Appium, BDD, Java, and Spring Boot.',
     'Because I started on the backend development side, I approach quality engineering with an eye toward maintainable architecture, readable test design, and dependable release workflows.',

@@ -7,8 +7,8 @@ interface CommandPaletteProps {
   onClose: () => void;
   motionEnabled: boolean;
   onToggleMotion: () => void;
-  musicPlaying: boolean;
-  onToggleMusic: () => void;
+  musicPlayerOpen: boolean;
+  onToggleMusicPlayer: () => void;
 }
 
 interface CommandItem {
@@ -23,8 +23,8 @@ export function CommandPalette({
   onClose,
   motionEnabled,
   onToggleMotion,
-  musicPlaying,
-  onToggleMusic,
+  musicPlayerOpen,
+  onToggleMusicPlayer,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -83,20 +83,18 @@ export function CommandPalette({
       });
     }
 
-    if (profile.hasAudio) {
-      items.push({
-        id: 'toggle-music',
-        label: musicPlaying ? 'Pause Music' : 'Play Music',
-        group: 'Preferences',
-        action: () => {
-          onToggleMusic();
-          onClose();
-        },
-      });
-    }
+    items.push({
+      id: 'toggle-music-player',
+      label: `${musicPlayerOpen ? 'Close' : 'Open'} ${profile.featuredSong.title} by ${profile.featuredSong.artist} player`,
+      group: 'Music',
+      action: () => {
+        onToggleMusicPlayer();
+        onClose();
+      },
+    });
 
     return items;
-  }, [motionEnabled, musicPlaying, onClose, onToggleMotion, onToggleMusic]);
+  }, [motionEnabled, musicPlayerOpen, onClose, onToggleMotion, onToggleMusicPlayer]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

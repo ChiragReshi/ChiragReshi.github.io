@@ -2,9 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-// Supports both project pages (/chirag-reshi-portfolio/) and user pages (/)
-// Override with VITE_BASE_PATH=/ in CI or local builds when deploying to ChiragReshi.github.io
-const base = process.env.VITE_BASE_PATH ?? '/chirag-reshi-portfolio/';
+const base = process.env.VITE_BASE_PATH ?? '/';
 
 export default defineConfig({
   base,
